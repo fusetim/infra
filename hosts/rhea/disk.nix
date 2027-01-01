@@ -1,36 +1,18 @@
 { ... }:
 {
-  disko.devices.disk.main = {
-    type = "disk";
-    device = "/dev/mmcblk0";
-    imageSize = "4G";
-    content = {
-      type = "gpt";
-      partitions = {
-        ESP = {
-          size = "1G";
-          type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot";
-            mountOptions = [ "umask=0077" ];
-          };
-        };
-        root = {
-          size = "100%";
-          content = {
-            type = "filesystem";
-            format = "ext4";
-            mountpoint = "/";
-          };
-        };
-      };
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/e474f0a9-62fd-4047-9564-9b545dd62b0c";
+      fsType = "ext4";
+      autoResize = true;
     };
-  };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/3D5B-985F";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" "umask=0077" ];
+    };
 
   boot.growPartition = true;
-  fileSystems."/".autoResize = true;
 
   # Managed by NixOS instead of disko so that changing `size` recreates the file.
   swapDevices = [
