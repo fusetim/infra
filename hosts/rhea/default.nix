@@ -4,6 +4,7 @@
     # Hardware
     ../../hardware/raspberry-pi-3b-plus.nix
     ./disk.nix
+    #./disko.nix
     # Services
     ../../services/openssh.nix
     # Users
